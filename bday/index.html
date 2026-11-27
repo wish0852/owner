@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf0f2" />
+  <meta name="description" content="A romantic birthday surprise for Sumaiya Shabir — made with all my love by Musaib Shakeel." />
+  <title>Happy Birthday Sumaiya ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/playfair-display-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/great-vibes-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+  <!-- ================= LOADING SCREEN ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__glow"></div>
+    <div class="loader__inner">
+      <div class="loader__monogram">M<span>♥</span>S</div>
+      <div class="loader__title">Something beautiful is loading</div>
+      <div class="loader__subtitle">Made only for you, Sumaiya</div>
+      <div class="loader__track"><span id="loader-bar"></span></div>
+      <div class="loader__percent" id="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ================= AMBIENT LAYERS ================= -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- custom cursor (desktop only) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ================= HEADER / NAV ================= -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="Back to the beginning">
+      <span class="brand__mark">M<span>♥</span>S</span>
+      <span class="brand__text">a birthday story</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Birthday story navigation">
+      <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+      <button type="button" class="nav__link is-active" data-target="home"><span>01</span>Home</button>
+      <button type="button" class="nav__link" data-target="memories"><span>02</span>Memories</button>
+      <button type="button" class="nav__link" data-target="letter"><span>03</span>Letter</button>
+      <button type="button" class="nav__link" data-target="cake"><span>04</span>Cake</button>
+      <button type="button" class="nav__link" data-target="finale"><span>05</span>Finale</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn sound-btn" id="sound-toggle" aria-pressed="false" aria-label="Turn background music on">
+        <svg class="sound-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+          <path class="sound-btn__waves" d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" />
+          <path class="sound-btn__slash" d="M4 3l16 18" />
+        </svg>
+        <span class="sound-btn__label" id="sound-label">Sound off</span>
+      </button>
+      <button type="button" class="icon-btn secret-btn" id="secret-heart" aria-label="A tiny secret, just for you">♥</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 01 · HOME ================= -->
+    <section class="section section--home is-active" id="home" aria-labelledby="home-title">
+      <div class="home-bg" aria-hidden="true">
+        <div class="home-bg__orb home-bg__orb--one"></div>
+        <div class="home-bg__orb home-bg__orb--two"></div>
+        <div class="home-bg__orb home-bg__orb--three"></div>
+        <div class="home-arch"></div>
+      </div>
+
+      <div class="floral floral--left" aria-hidden="true">
+        <div class="rose" style="--rose-size:96px;--rot:-18deg"></div>
+        <div class="leaf leaf--a"></div><div class="leaf leaf--b"></div>
+        <div class="baby-breath"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="floral floral--right" aria-hidden="true">
+        <div class="rose rose--pale" style="--rose-size:120px;--rot:24deg"></div>
+        <div class="leaf leaf--c"></div><div class="leaf leaf--d"></div>
+      </div>
+
+      <div class="section-inner home-inner">
+        <div class="home-copy">
+          <p class="eyebrow reveal"><span class="eyebrow__line"></span>A day made just for you<span class="eyebrow__line"></span></p>
+
+          <h1 class="home-title reveal" id="home-title">
+            <span class="home-title__small">Happy Birthday</span>
+            <span class="home-title__name" data-bind="herName">Sumaiya Shabir</span>
+            <span class="home-title__heart">❤️</span>
+          </h1>
+
+          <p class="home-script reveal" id="home-subtitle">Today is all about you, my beautiful girl.</p>
+          <p class="home-note reveal">A little world of love, made for you by <span data-bind="hisName">Musaib Shakeel</span>.</p>
+
+          <div class="countdown reveal" id="countdown" aria-label="Countdown to the birthday">
+            <p class="countdown__label"><span class="countdown__spark">✦</span> Until <span id="countdown-date">10 December 2026</span> <span class="countdown__spark">✦</span></p>
+            <div class="countdown__grid">
+              <div class="countdown__unit"><strong id="cd-days">00</strong><span>days</span></div>
+              <div class="countdown__colon">:</div>
+              <div class="countdown__unit"><strong id="cd-hours">00</strong><span>hours</span></div>
+              <div class="countdown__colon">:</div>
+              <div class="countdown__unit"><strong id="cd-minutes">00</strong><span>minutes</span></div>
+              <div class="countdown__colon">:</div>
+              <div class="countdown__unit"><strong id="cd-seconds">00</strong><span>seconds</span></div>
+            </div>
+            <p class="countdown__today" id="countdown-today">It's your birthday today, my love. The wait is over! 🎉</p>
+          </div>
+
+          <button type="button" class="btn btn--primary reveal" id="open-surprise">
+            <span>Open Your Surprise</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+          </button>
+          <p class="home-hint reveal">Five little chapters, all written for you ✨</p>
+        </div>
+
+        <div class="home-visual reveal" aria-hidden="true">
+          <div class="visual-frame">
+            <div class="visual-frame__inner">
+              <img src="assets/images/01-rose-bouquet.jpg" alt="" loading="eager" />
+            </div>
+            <span class="visual-frame__date">10 · 12</span>
+          </div>
+          <div class="visual-seal">for<br />you</div>
+          <div class="floating-heart floating-heart--1">♥</div>
+          <div class="floating-heart floating-heart--2">♥</div>
+          <div class="floating-heart floating-heart--3">✦</div>
+        </div>
+      </div>
+
+      <button type="button" class="scroll-cue" data-target="memories" aria-label="Scroll to memories">
+        <span>scroll to begin</span><i></i>
+      </button>
+    </section>
+
+    <!-- ================= 02 · MEMORIES ================= -->
+    <section class="section section--memories" id="memories" aria-labelledby="memories-title">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Chapter Two<span class="eyebrow__line"></span></p>
+          <h2 class="section-title" id="memories-title">Our Beautiful <em>Memories</em></h2>
+          <p class="section-script">A little gallery of beautiful things</p>
+          <p class="section-note">Aesthetic placeholders for now — replace them with your favourite photos in the CONFIG section of <code>script.js</code>.</p>
+        </header>
+
+        <div class="gallery" id="gallery" aria-label="Photo gallery"></div>
+
+        <p class="gallery-foot reveal">Tap any photograph to see it up close <span>♥</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 03 · LETTER ================= -->
+    <section class="section section--letter" id="letter" aria-labelledby="letter-title">
+      <div class="letter-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="section-inner letter-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Chapter Three<span class="eyebrow__line"></span></p>
+          <h2 class="section-title" id="letter-title">A Special Letter <em>For You</em></h2>
+          <p class="section-script">Some things are better written than said</p>
+        </header>
+
+        <div class="letter-stage reveal">
+          <button type="button" class="envelope" id="envelope" aria-label="Open your letter" aria-expanded="false">
+            <span class="envelope__shadow"></span>
+            <span class="envelope__back"></span>
+            <span class="envelope__paper-edge"></span>
+            <span class="envelope__body"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__seal"><span>M<span>♥</span>S</span></span>
+            <span class="envelope__hint">click to open</span>
+          </button>
+
+          <article class="letter-paper" id="letter-paper" aria-hidden="true">
+            <div class="letter-paper__texture" aria-hidden="true"></div>
+            <div class="letter-paper__content">
+              <div class="letter-paper__header">
+                <span class="letter-paper__monogram">M<span>♥</span>S</span>
+                <span class="letter-paper__date">10 · 12 · <span id="letter-year">2026</span></span>
+              </div>
+              <h3 class="letter-paper__salutation" id="letter-salutation">My dearest Sumaiya,</h3>
+              <div class="letter-paper__body" id="letter-body"></div>
+              <div class="letter-paper__sign">
+                <span class="letter-paper__sign-script" id="letter-sign">With lots of love,<br /><strong>Musaib ❤️</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <button type="button" class="btn btn--ghost letter-reset" id="letter-reset" hidden>Seal it again <span>↺</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 · CAKE ================= -->
+    <section class="section section--cake" id="cake" aria-labelledby="cake-title">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Chapter Four<span class="eyebrow__line"></span></p>
+          <h2 class="section-title" id="cake-title">Make A <em>Wish</em></h2>
+          <p class="section-script">Make a beautiful wish, Sumaiya! 🎂</p>
+        </header>
+
+        <div class="cake-stage reveal" id="cake-stage">
+          <div class="cake-glow" aria-hidden="true"></div>
+          <div class="cake-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+          <div class="cake" id="cake">
+            <div class="cake__plate" aria-hidden="true"></div>
+            <div class="cake__stack" aria-hidden="true">
+              <div class="cake-layer cake-layer--bottom"><span class="cake-layer__drips"></span><span class="cake-layer__band"></span></div>
+              <div class="cake-layer cake-layer--middle"><span class="cake-layer__drips"></span><span class="cake-layer__band"></span></div>
+              <div class="cake-layer cake-layer--top"><span class="cake-layer__drips"></span></div>
+              <div class="cake__surface">
+                <div class="cake-rose cake-rose--1"><i></i><i></i><i></i></div>
+                <div class="cake-rose cake-rose--2"><i></i><i></i><i></i></div>
+                <div class="cake-rose cake-rose--3"><i></i><i></i><i></i></div>
+                <div class="cake-rose cake-rose--4"><i></i><i></i><i></i></div>
+                <span class="cake-pearl cake-pearl--1"></span>
+                <span class="cake-pearl cake-pearl--2"></span>
+                <span class="cake-pearl cake-pearl--3"></span>
+                <span class="cake-pearl cake-pearl--4"></span>
+                <span class="cake-pearl cake-pearl--5"></span>
+                <span class="cake-gold cake-gold--1">✦</span>
+                <span class="cake-gold cake-gold--2">✦</span>
+                <span class="cake-gold cake-gold--3">✦</span>
+              </div>
+            </div>
+            <div class="candles" id="candles" aria-hidden="true">
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+              <div class="candle"><span class="candle__wick"></span><span class="candle__flame"></span></div>
+            </div>
+            <div class="cake-slice" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="cake-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="cake-actions reveal">
+          <button type="button" class="btn btn--primary" id="wish-btn"><span>Make a Wish</span> <span aria-hidden="true">✨</span></button>
+          <button type="button" class="btn btn--champagne" id="cut-btn" disabled><span>Cut the Cake</span> <span aria-hidden="true">🎂</span></button>
+          <button type="button" class="btn btn--text" id="cake-reset" hidden>Celebrate again ↺</button>
+        </div>
+        <p class="cake-message reveal" id="cake-message" role="status" aria-live="polite">Close your eyes. Think of everything that makes you smile. ✨</p>
+      </div>
+    </section>
+
+    <!-- ================= 05 · FINALE ================= -->
+    <section class="section section--finale" id="finale" aria-labelledby="finale-title">
+      <div class="finale-bg" aria-hidden="true">
+        <div class="finale-bg__halo"></div>
+        <div class="finale-bg__rose finale-bg__rose--1">♥</div>
+        <div class="finale-bg__rose finale-bg__rose--2">✦</div>
+        <div class="finale-bg__rose finale-bg__rose--3">♥</div>
+        <div class="finale-bg__rose finale-bg__rose--4">✦</div>
+      </div>
+
+      <div class="section-inner finale-inner">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Chapter Five · The Finale<span class="eyebrow__line"></span></p>
+          <h2 class="finale-title" id="finale-title">Forever <em>Special</em></h2>
+          <p class="finale-script" data-bind="herFirstName">Sumaiya</p>
+        </header>
+
+        <p class="finale-message reveal" id="finale-message">Sumaiya, you deserve all the happiness, love and beautiful moments in this world. Happy Birthday, My Love! ❤️</p>
+
+        <button type="button" class="btn btn--finale reveal" id="final-surprise"><span>One last surprise for you</span> <span aria-hidden="true">✦</span></button>
+
+        <div class="final-card" id="final-card" aria-hidden="true">
+          <div class="final-card__inner">
+            <span class="final-card__star">✦</span>
+            <h3 id="final-card-title">You are my favourite everything.</h3>
+            <p id="final-card-body">If life is a story, then you are the chapter I never want to end. Thank you for being you, for being mine, and for making my world softer and brighter. I would choose you in every lifetime. ❤️</p>
+            <span class="final-card__sign" id="final-card-sign">Forever with love, Musaib ❤️</span>
+          </div>
+        </div>
+
+        <footer class="finale-footer reveal">
+          <span class="finale-footer__heart">♥</span>
+          <span>Made with all my love, <span data-bind="hisFirstName">Musaib</span></span>
+          <span class="finale-footer__dot">·</span>
+          <span>Happy Birthday, <span data-bind="herFirstName">Sumaiya</span></span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SURPRISE GATE ================= -->
+  <div class="overlay surprise-gate" id="surprise-gate" role="dialog" aria-modal="true" aria-labelledby="surprise-title" aria-hidden="true">
+    <div class="surprise-gate__glow" aria-hidden="true"></div>
+    <div class="surprise-gate__content">
+      <span class="surprise-gate__icon">✦</span>
+      <p class="surprise-gate__eyebrow">For you, from me</p>
+      <h2 id="surprise-title">Surprise! <span>♥</span></h2>
+      <p class="surprise-gate__text" id="surprise-text">This little world was built with one thought in mind — to make you smile. Every page is a piece of my heart.</p>
+      <button type="button" class="btn btn--primary" id="surprise-continue">Begin the journey <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close photo">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox__figure">
+      <div class="lightbox__image-wrap"><img id="lightbox-image" src="" alt="" /></div>
+      <figcaption><span id="lightbox-caption"></span><span class="lightbox__counter" id="lightbox-counter">1 / 12</span></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next photo">›</button>
+    <p class="lightbox__hint">Use ← → keys or swipe to explore · Esc to close</p>
+  </div>
+
+  <!-- ================= SECRET TOAST ================= -->
+  <div class="secret-toast" id="secret-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="secret-toast__heart">♥</span>
+    <p id="secret-toast-text">You are the best thing that ever happened to me. Never forget it.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
